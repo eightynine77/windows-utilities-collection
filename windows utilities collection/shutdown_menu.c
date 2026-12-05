@@ -1,15 +1,8 @@
 #include <windows.h>
 #include <stdio.h>
+#include <powrprof.h>
 #include <conio.h>
-
-/***
-=====================================================
-made by: jebbidan. eightynine77 on github
-this is the source code of the shutdown_menu.exe windows executable.
-
-if you want, you can make this C file work on linux, mac and other OSes.
-=====================================================
-***/
+#pragma comment(lib, "PowrProf.lib")
 
 // Function to acquire the necessary privileges to shut down or restart Windows
 BOOL EnableShutdownPrivilege() {
@@ -50,7 +43,8 @@ int main() {
     printf("choose your option:\n");
     printf("A) shutdown\n");
     printf("S) restart\n");
-    printf("D) exit\n");
+    printf("D) sleep\n");
+    printf("F) exit\n");
 
     // Loop until a valid key is pressed
     while (1) {
@@ -68,6 +62,14 @@ int main() {
             break;
         }
         else if (choice == 'D' || choice == 'd') {
+            // Put Windows into sleep mode
+            if (!SetSuspendState(FALSE, FALSE, FALSE)) {
+                printf("Error: Could not put Windows to sleep. Error code: %lu\n", GetLastError());
+                _getch();
+            }
+            break;
+        }
+        else if (choice == 'F' || choice == 'f') {
             // Exit the program
             break;
         }
