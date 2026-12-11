@@ -1,6 +1,5 @@
 @echo off
 setlocal enabledelayedexpansion
-cls
 color 0f
 
 :: Check for the cookies parameter
